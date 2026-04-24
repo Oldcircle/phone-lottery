@@ -18,7 +18,6 @@ win:
       arch: [x64]
     - target: portable
       arch: [x64]
-  artifactName: ${productName}-${version}-${arch}-${os}.${ext}
 
 nsis:
   oneClick: false
@@ -29,9 +28,10 @@ nsis:
   shortcutName: 号码摇号系统
   installerLanguages: [zh_CN]
   language: '2052'
+  artifactName: phone-lottery-${version}-setup-x64.${ext}
 
 portable:
-  artifactName: ${productName}-${version}-${arch}-portable.${ext}
+  artifactName: phone-lottery-${version}-portable-x64.${ext}
 
 mac:
   target:

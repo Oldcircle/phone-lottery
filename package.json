@@ -1,7 +1,7 @@
 {
   "name": "phone-lottery",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "面向三大运营商的手机号摇号工具（纯前端 / 可打包为 Windows 桌面应用）",
   "author": "Oldcircle",
   "main": "electron/main.cjs",
