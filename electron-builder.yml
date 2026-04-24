@@ -1,0 +1,45 @@
+appId: com.oldcircle.phone-lottery
+productName: 号码摇号系统
+copyright: Copyright © 2026 Oldcircle
+directories:
+  buildResources: build
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - '!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}'
+  - '!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}'
+  - '!**/{.DS_Store,.git,.gitignore,.github,.vscode,.idea}'
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  artifactName: ${productName}-${version}-${arch}-${os}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 号码摇号系统
+  installerLanguages: [zh_CN]
+  language: '2052'
+
+portable:
+  artifactName: ${productName}-${version}-${arch}-portable.${ext}
+
+mac:
+  target:
+    - dmg
+    - zip
+  category: public.app-category.business
+
+linux:
+  target:
+    - AppImage
+  category: Office
