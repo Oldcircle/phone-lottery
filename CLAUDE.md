@@ -71,5 +71,18 @@ src/
 ## 首次运行记录
 
 - 2026-04-24 创建：Vite + React + TS + Tailwind v4 脚手架
-- `pnpm build` 通过，产物可静态部署（Vercel / Nginx / OSS 均可）
-- 尚未首次 `pnpm dev` 实机验证，计划在下个会话完成 UI 冒烟
+- `pnpm build` ✅，`pnpm test` ✅ 23/23 通过
+- `pnpm electron:build:dir` 本地 mac 包验证通过
+- HashRouter + 相对 base path，dist/ 双击 `index.html` 可直接运行
+
+## 首次发布记录
+
+- 2026-04-24 首次 GitHub 发布
+- **GitHub 仓库**：https://github.com/Oldcircle/phone-lottery （public）
+- **本地源目录** = **仓库根目录**（无 monorepo 映射）
+- **当前版本**：v0.1.1
+- **Release 产物**（GitHub Actions windows-latest 自动构建）：
+  - `phone-lottery-0.1.1-setup-x64.exe` — NSIS 安装包（98MB）
+  - `phone-lottery-0.1.1-portable-x64.exe` — 免安装便携版（98MB）
+  - `phone-lottery-0.1.1-static.zip` — 静态站点（解压后双击 index.html 即用）
+- **发版方式**：本地改 `package.json` 版本 → 提交 → `git tag vX.Y.Z && git push origin vX.Y.Z` → CI 自动构建并推送到 Releases

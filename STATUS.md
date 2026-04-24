@@ -4,25 +4,38 @@
 
 ## 当前进度
 
-- 项目已脚手架完成，基础与核心功能全部落地，`pnpm build` 通过
-- 未做实机 `pnpm dev` 冒烟测试
-- 未初始化 git（由用户决定是否纳入版本管理）
-
-## 已完成
-
-- M1 脚手架 + 数据层
-- M2 核心功能（号码池 / 抽奖 / 历史 / 管理后台 / 大屏）
+- ✅ M1 脚手架 + 数据层
+- ✅ M2 核心功能（号码池 / 抽奖 / 历史 / 管理后台 / 大屏）
+- ✅ 单元测试 23/23 通过
+- ✅ 改用 HashRouter + 相对 base，dist/ 可双击运行
+- ✅ Electron 桌面端封装，本地 mac dir build 通过
+- ✅ GitHub Actions（CI + Windows 构建）就绪
+- ✅ 首次发布 v0.1.1：[Releases](https://github.com/Oldcircle/phone-lottery/releases/tag/v0.1.1)
 
 ## 下一步入口
 
-1. 启动开发服务器：`pnpm dev`，打开 http://localhost:5173
-2. 冒烟测试顺序：
-   - 进入 `/admin`，用 `admin123` 登录，确认受保护
-   - 进入 `/pool`，三种方式各导入一次（手动 3 个、生成 `1388888` + `0000~0019`、准备一个 Excel 拖入）
-   - 回到 `/` 抽 5 个，确认动画 / 中奖名单 / 号码池数量变化
-   - 进入 `/history` 查看场次并导出
-   - 进入 `/display` 全屏抽一场
-3. 若 UI 卡点，按需补：输入框回车触发、数字键盘模式、大屏音效、深色模式
+### 实机冒烟（建议）
+1. `pnpm dev` 打开 http://localhost:5173 走一遍：
+   - `/pool`：手动 3 个 + 前缀生成 `1388888 + 0000~0019` + 拖一个 Excel
+   - `/`：抽 5 个，看动画 / 名单 / 出池
+   - `/history`：导出 Excel
+   - `/admin`：`admin123` 登录 → 改密 → 备份 JSON
+   - `/display`：全屏摇一场
+2. 下载 v0.1.1 的 .exe 在 Windows 实机跑一遍（或者让用户帮跑）
+
+### 发新版本
+```bash
+# 1. 改 package.json version
+# 2. git commit -am "release vX.Y.Z" && git push
+# 3. git tag vX.Y.Z && git push origin vX.Y.Z
+# CI 会自动构建 win 包并发布到 GitHub Releases
+```
+
+### 后续可选（M3/M4，见 PLAN.md）
+- 大数据量（>5w）抽奖性能实测
+- 大屏中奖音效 / 语音播报
+- PWA 离线安装
+- Hono+SQLite 后端版（多机协同场景）
 
 ## 阻塞
 
@@ -30,5 +43,8 @@
 
 ## 备注
 
+- **GitHub**：https://github.com/Oldcircle/phone-lottery
+- **当前版本**：v0.1.1
 - 默认管理员密码：`admin123`（首次登录后务必改）
 - 所有数据在浏览器本地，换机/清缓存前记得备份（管理后台 → 导出备份 JSON）
+- CI 跑过 Node 20 deprecation 警告（非阻塞，2026-09 之前可顺手把 actions 升到支持 Node 24 的版本）
